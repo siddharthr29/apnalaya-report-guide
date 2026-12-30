@@ -178,6 +178,41 @@ footer a{color:var(--mute)}
 }
 @media (max-width:560px){.top nav{display:none}.rtypes{grid-template-columns:1fr}.wrap{padding:0 14px}.hero h1{font-size:28px}.steps li>div{grid-template-columns:1fr;gap:0}.res .tag{display:none}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+
+/* a little warmth: tinted top band, colour per report type, green actions */
+.hero{padding-top:48px;padding-bottom:36px;background:var(--tint);box-shadow:0 0 0 100vmax var(--tint);clip-path:inset(0 -100vmax)}
+.hero h1{font-size:42px;letter-spacing:-.01em}
+.lede{font-size:17px;margin:8px 0 22px}
+.search input{max-width:620px;font-size:17px;padding:14px 14px 14px 44px;border:1.5px solid var(--ink);border-radius:6px;box-shadow:0 1px 2px rgba(11,37,64,.08);
+  background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' fill='none' stroke='%230b2540' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='9' cy='9' r='6'/%3E%3Cpath d='m17 17-3.5-3.5'/%3E%3C/svg%3E") 14px center no-repeat}
+.search input:focus{outline:0;border-color:var(--green);box-shadow:0 0 0 3px rgba(65,147,114,.25)}
+.results{max-width:620px;background:#fff;box-shadow:0 6px 18px rgba(11,37,64,.08)}
+.chips{margin-top:14px}
+#tree{border-top:0;margin-top:0;padding-top:36px}
+.sec-h h2{font-size:26px}
+.types td{padding:9px 16px 9px 0}
+.types tr:nth-child(2) td:first-child{color:var(--reg)} .types tr:nth-child(3) td:first-child{color:var(--enr)}
+.types tr:nth-child(4) td:first-child{color:var(--enc)} .types tr:nth-child(5) td:first-child{color:var(--grp)}
+.panel{border-radius:6px}
+.tree-box{padding:12px 14px 14px 8px}
+.tree>li{margin-bottom:10px}
+.node{padding:4px 8px}
+.node.root{background:var(--tint);padding:7px 10px;border-radius:4px}
+.node.root:hover{background:#e4efe9}
+.node.leaf.sel{background:var(--green);color:#fff}
+.recipe{border-top:4px solid var(--green);padding:18px 20px 20px;box-shadow:0 4px 16px rgba(11,37,64,.06)}
+.recipe[data-rt=reg]{border-top-color:var(--reg)} .recipe[data-rt=enr]{border-top-color:var(--enr)}
+.recipe[data-rt=enc]{border-top-color:var(--enc)} .recipe[data-rt=grp]{border-top-color:var(--grp)}
+.recipe h3{font-size:24px}
+.steps li{padding:9px 0}
+.steps .val{font-size:16px}
+.btn.pri{background:var(--green-d);border-color:var(--green-d);padding:9px 16px;border-radius:5px;font-weight:600}
+.btn.pri:hover{background:#225a44}
+.frame{box-shadow:0 10px 30px rgba(11,37,64,.10)}
+.guide li::marker{color:var(--green-d);font-weight:700}
+.guide li{margin-bottom:14px}
+.faq summary:hover{color:var(--green-d)}
+@media (max-width:560px){.hero h1{font-size:30px}}
 </style>
 </head>
 <body>
@@ -365,6 +400,7 @@ function select(id, scroll) {
   treeRoot.querySelectorAll('.leaf.sel').forEach(b => b.classList.remove('sel'));
   const b = treeRoot.querySelector(`.leaf[data-id="${id}"]`); b.classList.add('sel');
   for (let li = b.closest('ul').parentElement; li && li.tagName === 'LI'; li = li.parentElement.parentElement) li.classList.add('open');
+  $('#recipe').dataset.rt = RT[it.rt].cls;
   $('#recipe').innerHTML = `
     <div class="crumb">${tag(it.rt)} <span>${[it.st, it.rt === 'Encounter' && !it.pg && hasPrograms(it.st) ? 'no program' : it.pg, it.et].filter(Boolean).map(esc).join(' › ')}</span></div>
     <h3>${esc(it.label)}</h3><p class="sub">Click these on the Longitudinal Export screen, in this order.</p>
